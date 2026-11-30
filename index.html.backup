@@ -13,411 +13,16 @@
     <link rel="preload" href="https://fonts.gstatic.com/s/playfairdisplay/v37/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKdFvXDXbtXK-F2qC0s.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="Alteaillottofont-Regular.ttf" as="font" type="font/ttf" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
-    <style>
-        @font-face {
-        font-family: 'Altea Illotto';
-        src: url('Alteaillottofont-Regular.ttf') format('truetype');
-        font-weight: normal;
-        font-style: normal;
-        font-display: swap;}
-        :root {
-            --bg: #fcf9f2;
-            --text: #2c2c2c;
-            --text-light: #6b6b6b;
-            --accent: #8C2D32;
-            --accent-hover: #6B1F25;
-            --gold: #EAD3A2;
-            --border: #e0d6c8;
-            --max-w: 1120px;
-            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            --font-serif: 'Altea Illotto', 'Playfair Display', Georgia, serif;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; }
-        body {
-            font-family: var(--font-sans);
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.7;
-            font-size: 16px;
-            -webkit-font-smoothing: antialiased;
-        }
-        img { max-width: 100%; height: auto; display: block; }
-        a { color: inherit; text-decoration: none; }
-        ul { list-style: none; }
-        .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
-
-        /* BTN */
-        .btn {
-            display: inline-flex; align-items: center; gap: 8px;
-            background: var(--accent); color: #fff; padding: 14px 28px;
-            font-weight: 600; border-radius: 6px; border: none; cursor: pointer;
-            font-size: 0.95rem; transition: .25s ease;
-        }
-        .btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
-        .btn:active { transform: translateY(0); }
-        .btn-outline {
-            background: transparent; color: var(--accent);
-            border: 1px solid var(--accent); padding: 10px 22px;
-        }
-        .btn-outline:hover { background: var(--accent); color: #fff; }
-
-        .section { padding: 90px 0; }
-        .section-dark { background: var(--gold); }
-        .section-title {
-            font-family: var(--font-serif); font-size: 2.4rem; font-weight: 500;
-            margin-bottom: 16px; text-align: center;
-        }
-        .section-sub {
-            text-align: center; color: var(--text-light); font-size: 1.05rem;
-            max-width: 620px; margin: 0 auto 50px;
-        }
-        .title-accent {
-            display: inline-block; position: relative;
-        }
-        .title-accent::after {
-            content: ''; display: block; width: 60px; height: 2px;
-            background: var(--accent); margin: 14px auto 0;
-        }
-
-        /* HEADER */
-        header {
-            position: absolute; top: -100px; left: 0; width: 100%; z-index: 1000;
-            background: rgba(252,251,250,.92); backdrop-filter: blur(8px);
-            border-bottom: 1px solid var(--border); transition: top .3s;
-        }
-        header.scrolled {
-            position: fixed;
-            top: 0;
-            box-shadow: 0 2px 20px rgba(0,0,0,.06);
-        }
-        header.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,.06); }
-        .nav-wrap {
-            display: flex; justify-content: space-between; align-items: center;
-            height: 80px;
-        }
-        .logo-link {
-            display: flex; align-items: center; gap: 14px;
-            font-family: var(--font-serif); font-size: 1.5rem;
-            color: var(--accent); font-weight: 600;
-        }
-        .logo-link img { height: 80px; width: auto; }
-        nav { display: flex; align-items: center; gap: 32px; }
-        nav a {
-            font-size: .92rem; font-weight: 500; position: relative;
-            transition: color .2s;
-        }
-        nav a::after {
-            content: ''; position: absolute; bottom: -4px; left: 0; width: 0;
-            height: 2px; background: var(--accent); transition: width .3s;
-        }
-        nav a:hover { color: var(--accent); }
-        nav a:hover::after { width: 100%; }
-        .hamburger {
-            display: none; flex-direction: column; gap: 5px; cursor: pointer;
-            background: none; border: none; padding: 5px;
-        }
-        .hamburger span {
-            display: block; width: 26px; height: 2px; background: var(--text);
-            border-radius: 2px; transition: .3s;
-        }
-        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
-        .hamburger.active span:nth-child(2) { opacity: 0; }
-        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
-
-        /* HERO */
-        .hero {
-            min-height: 100vh; display: flex; align-items: center; position: relative;
-            overflow: hidden; margin-top: 0;
-        }
-        .hero-bg {
-            position: absolute; inset: 0; z-index: 0; overflow: hidden;
-        }
-        .hero-slide {
-            position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-            opacity: 0; transition: opacity 1.5s ease-in-out, transform 6s ease-out;
-            transform: scale(1.04);
-        }
-        .hero-slide.active {
-            opacity: 1; transform: scale(1);
-        }
-        .hero-overlay {
-            position: absolute; inset: 0; z-index: 1;
-            background: linear-gradient(135deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,.2) 60%, rgba(0,0,0,.55) 100%);
-        }
-        .hero-content {
-            position: relative; z-index: 2; text-align: center; color: #fff;
-            max-width: 750px; margin: 0 auto; padding: 0 24px;
-        }
-        .hero-content h1 {
-            font-family: var(--font-serif); font-size: 4rem; font-weight: 500;
-            letter-spacing: 1px; margin-bottom: 16px;
-            text-shadow: 0 2px 20px rgba(0,0,0,.3);
-        }
-        .hero-content p {
-            font-size: 1.2rem; opacity: .9; margin-bottom: 36px;
-            font-weight: 300; text-shadow: 0 1px 10px rgba(0,0,0,.2);
-        }
-        .hero-content .btn { font-size: 1rem; padding: 16px 36px; }
-        .hero-scroll {
-            position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
-            z-index: 2; color: #fff; opacity: .7; font-size: .85rem;
-            display: flex; flex-direction: column; align-items: center; gap: 6px;
-            animation: bounce 2s infinite;
-        }
-        @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
-
-        /* CHI SIAMO */
-        .about-grid {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
-        }
-        .about-img { border-radius: 8px; overflow: hidden; box-shadow: 0 8px 30px rgba(0,0,0,.08); }
-        .about-img img { width: 100%; height: 600px; object-fit: cover; transition: transform .6s; }
-        .about-img:hover img { transform: scale(1.03); }
-        .about-text h3 {
-            font-family: var(--font-serif); font-size: 2rem; font-weight: 500;
-            margin-bottom: 20px; color: var(--accent);
-        }
-        .about-text p { color: var(--text-light); margin-bottom: 16px; font-size: 1.02rem; line-height: 1.8; }
-        .about-text .signature {
-            font-family: var(--font-serif); font-style: italic; margin-top: 20px;
-            color: var(--accent); font-size: 1.1rem;
-        }
-        .vigneto-text h4 { color: var(--accent); }
-
-        /* VIGNETO E TERRITORIO */
-        .vigneto-grid {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start;
-        }
-        .vigneto-img { border-radius: 8px; overflow: hidden; box-shadow: 0 8px 30px rgba(0,0,0,.08); }
-        .vigneto-img-grid { display: flex; flex-direction: column; gap: 20px; }
-        .vigneto-img img { width: 100%; height: 400px; object-fit: cover; transition: transform .6s; }
-        .vigneto-img:hover img { transform: scale(1.03); }
-        .vigneto-text h4 {
-            font-family: var(--font-serif); font-size: 1.4rem; color: var(--accent); margin: 20px 0 10px;
-        }
-        .vigneto-text h4:first-child { margin-top: 0; }
-        .vigneto-text p { color: var(--text-light); margin-bottom: 12px; font-size: .98rem; }
-
-        /* DOVE TROVARCI */
-        .dove-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px; margin-top: 20px;
-        }
-        .dove-card {
-            background: #fffcf7; border-radius: 8px; padding: 32px 28px;
-            text-align: center; border: 1px solid var(--border);
-            transition: transform .35s ease, box-shadow .35s;
-        }
-        .dove-card:hover { transform: translateY(-4px); box-shadow: 0 8px 25px rgba(0,0,0,.06); }
-        .dove-card .dove-icon {
-            width: 56px; height: 56px; margin: 0 auto 16px; border-radius: 50%;
-            background: var(--gold); display: flex; align-items: center; justify-content: center;
-        }
-        .dove-card .dove-icon svg { width: 26px; height: 26px; color: var(--accent); }
-        .dove-card h4 { font-size: 1.1rem; margin-bottom: 8px; }
-        .dove-card p { color: var(--text-light); font-size: .9rem; margin-bottom: 16px; }
-        .dove-card .dove-link {
-            display: inline-flex; align-items: center; gap: 6px;
-            color: var(--accent); font-weight: 600; font-size: .9rem;
-        }
-        .dove-card:hover .dove-link { text-decoration: underline; }
-        .vini-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 30px; margin-top: 10px;
-        }
-        .vino-card {
-            background: #fffcf7; border-radius: 8px; overflow: hidden;
-            box-shadow: 0 2px 12px rgba(0,0,0,.04); transition: transform .35s ease, box-shadow .35s;
-            border: 1px solid var(--border);
-        }
-        .vino-card:hover { transform: translateY(-6px); box-shadow: 0 12px 35px rgba(0,0,0,.08); }
-        .vino-img {
-            width: 100%; aspect-ratio: 3 / 4; overflow: hidden; background: var(--gold);
-        }
-        .vino-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
-        .vino-card:hover .vino-img img { transform: scale(1.06); }
-        .vino-body { padding: 24px; text-align: center; }
-        .vino-body h3 { font-size: 1.25rem; margin-bottom: 4px; }
-        .vino-body .vino-denom {
-            font-size: .78rem; color: var(--accent); font-weight: 500; margin-bottom: 10px;
-        }
-        .vino-body p { color: var(--text-light); font-size: .9rem; margin-bottom: 16px; }
-
-        /* SCHEDA TECNICA - TABS */
-        .scheda-tabs {
-            display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
-            margin-bottom: 40px;
-        }
-        .scheda-tab {
-            padding: 10px 22px; border: 1px solid var(--border); border-radius: 6px;
-            background: transparent; cursor: pointer; font-family: var(--font-sans);
-            font-size: .88rem; font-weight: 500; color: var(--text-light);
-            transition: .25s ease;
-        }
-        .scheda-tab:hover { border-color: var(--accent); color: var(--accent); }
-        .scheda-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-        .scheda-panel { display: none; }
-        .scheda-panel.active { display: block; }
-        .scheda-wrap {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start;
-        }
-        .scheda-img {
-            border-radius: 8px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,.06);
-            width: 100%; aspect-ratio: 3 / 4; max-height: 580px;
-        }
-        .scheda-img img { width: 100%; height: 100%; object-fit: cover; }
-        .scheda-content h3 {
-            font-family: var(--font-serif); font-size: 1.6rem; color: var(--accent); margin-bottom: 4px;
-        }
-        .scheda-content .vino-denom {
-            font-size: .82rem; text-transform: uppercase; letter-spacing: 1px;
-            color: var(--accent); font-weight: 600; margin-bottom: 6px; display: block;
-        }
-        .scheda-content .vino-bio {
-            font-size: .82rem; color: var(--text-light); margin-bottom: 20px;
-        }
-        .scheda-content .desc { color: var(--text-light); font-style: italic; margin-bottom: 24px; }
-        .tech-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
-        .tech-table td { padding: 10px 0; border-bottom: 1px solid var(--border); }
-        .tech-table td:first-child { font-weight: 600; width: 38%; color: var(--text); }
-        .tech-table td:last-child { color: var(--text-light); }
-
-        /* GALLERIA */
-        .gallery-grid {
-            display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
-        }
-        .gallery-grid .gal-item {
-            border-radius: 6px; overflow: hidden; cursor: pointer;
-        }
-        .gallery-grid .gal-item img {
-            width: 100%; height: 280px; object-fit: cover;
-            transition: transform .5s;
-        }
-        .gallery-grid .gal-item:hover img { transform: scale(1.05); }
-        .gal-tall { grid-row: span 2; }
-        .gal-tall img { height: 100%; }
-        .gal-wide { grid-column: span 2; }
-
-        /* CONTATTI */
-        .contatti-grid {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 50px;
-        }
-        .contatti-info h4 {
-            font-family: var(--font-serif); font-size: 1.3rem; margin-bottom: 16px;
-            color: var(--accent);
-        }
-        .contatti-info p { color: var(--text-light); margin-bottom: 8px; font-size: .95rem; }
-        .contatti-info .cont-item { display: flex; gap: 12px; margin-bottom: 16px; align-items: flex-start; }
-        .contatti-info .cont-item svg { flex-shrink: 0; margin-top: 3px; }
-        .contatti-info .social-links { display: flex; gap: 12px; margin-top: 20px; }
-        .contatti-info .social-links a {
-            display: flex; align-items: center; justify-content: center;
-            width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border);
-            transition: .25s;
-        }
-        .contatti-info .social-links a:hover { border-color: var(--accent); background: var(--accent); }
-        .contatti-info .social-links a:hover svg { color: #fff; }
-        .contatti-info .social-links svg { width: 20px; height: 20px; transition: .25s; }
-
-        .cont-form { display: flex; flex-direction: column; gap: 16px; }
-        .cont-form input, .cont-form textarea {
-            width: 100%; padding: 14px 16px; border: 1px solid var(--border);
-            border-radius: 6px; font-family: var(--font-sans); font-size: .95rem;
-            background: #fffcf7; outline: none; transition: border .2s;
-        }
-        .cont-form input:focus, .cont-form textarea:focus { border-color: var(--accent); }
-        .cont-form textarea { min-height: 130px; resize: vertical; }
-
-        .map-wrap { margin-top: 50px; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 15px rgba(0,0,0,.04); }
-        .map-wrap iframe { width: 100%; height: 350px; border: 0; display: block; }
-
-        /* FOOTER */
-        footer {
-            background: #1e1e1e; color: #b3b3b3; padding: 60px 0 30px;
-        }
-        .footer-grid {
-            display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px;
-        }
-        footer h4 {
-            color: #fff; font-size: .95rem; text-transform: uppercase;
-            letter-spacing: 1px; margin-bottom: 16px;
-        }
-        footer p, footer a { font-size: .88rem; line-height: 1.8; }
-        footer a:hover { color: #fff; }
-        footer .footer-logo {
-            font-family: var(--font-serif); font-size: 1.2rem; color: #fff; margin-bottom: 10px;
-        }
-        footer .footer-logo span { color: var(--accent); }
-        .footer-bottom {
-            margin-top: 40px; padding-top: 20px; border-top: 1px solid #333;
-            text-align: center; font-size: .82rem; color: #666;
-        }
-
-        /* HLINE DIVIDER */
-        .hline {
-            width: 100%; overflow: hidden; line-height: 0; background: var(--gold);
-        }
-        .hline img {
-            display: block; width: 100%; height: 80px; object-fit: cover;
-            object-position: center;
-        }
-
-        /* FADE IN */
-        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
-        .fade-in.show { opacity: 1; transform: translateY(0); }
-
-        /* RESPONSIVE */
-        @media (max-width: 900px) {
-            .about-grid, .vigneto-grid, .scheda-wrap, .contatti-grid { grid-template-columns: 1fr; gap: 40px; }
-            .vigneto-img img { height: 300px; }
-            .gallery-grid { grid-template-columns: 1fr 1fr; }
-            .gallery-grid .gal-item img { height: 220px; }
-            .gal-tall { grid-row: auto; }
-            .gal-wide { grid-column: auto; }
-            .footer-grid { grid-template-columns: 1fr 1fr; }
-            .dove-grid { grid-template-columns: 1fr 1fr; }
-        }
-        @media (max-width: 768px) {
-            .hero { min-height: 65vh; padding: 110px 0 60px; }
-            .hero-content h1 { font-size: 2.6rem; }
-            .hero-content p { font-size: 1rem; margin-bottom: 28px; }
-            .hero-scroll { display: none; }
-            .section-title { font-size: 2rem; }
-            section { padding: 60px 0; }
-            .hamburger { display: flex; }
-            nav { position: fixed; top: 80px; left: 0; width: 100%;
-                background: rgba(252,251,250,.97); backdrop-filter: blur(8px);
-                flex-direction: column; padding: 20px 24px; gap: 18px;
-                border-bottom: 1px solid var(--border);
-                transform: translateY(-120%); opacity: 0; transition: .35s ease;
-                pointer-events: none; align-items: flex-start;
-            }
-            nav.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
-            nav a { font-size: 1rem; }
-            .hline img { height: 45px; }
-            .vino-img { aspect-ratio: 3 / 4; height: auto; }
-            .scheda-img { aspect-ratio: 3 / 4; height: auto; max-height: 480px; }
-            .scheda-img img { height: 100%; }
-        }
-        @media (max-width: 500px) {
-            .hero { min-height: 55vh; padding: 95px 0 50px; }
-            .hero-content h1 { font-size: 2.1rem; }
-            .hero-content p { font-size: 0.95rem; margin-bottom: 22px; }
-            .gallery-grid { grid-template-columns: 1fr; }
-            .dove-grid { grid-template-columns: 1fr; }
-            .footer-grid { grid-template-columns: 1fr; }
-            .hero-content h1 { font-size: 2rem; }
-        }
-    </style>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
     <!-- HERO -->
     <section class="hero" id="hero">
         <div class="hero-bg">
-            <img class="hero-slide active" src="slides/CantinaAlteaIllotto.jpg" alt="Cantina Altea Illotto">
-            <img class="hero-slide" src="slides/20190602_202850.jpg" alt="Vigneti Altea Illotto">
+            <img class="hero-slide active" src="slides/CantinaAlteaIllotto.webp" alt="Cantina Altea Illotto">
+            <img class="hero-slide" src="slides/20190602_202850.webp" alt="Vigneti Altea Illotto">
+            <img class="hero-slide" src="slides/vignetoSibiola.webp" alt="Vigneto Sibiola Altea Illotto">
         </div>
         <div class="hero-overlay"></div>
         <div class="hero-content">
@@ -446,8 +51,10 @@
                 <a href="#vigneto">Vigneto</a>
                 <a href="#vini">I Vini</a>
                 <a href="#scheda">Schede</a>
-                <a href="#dove">Dove Trovarci</a>
-                <a href="#galleria">Galleria</a>
+                <a href="visitateci.html">Visite</a>
+                <a href="dove.html">Dove Trovarci</a>
+                <a href="eventi.html">Eventi</a>
+                <a href="galleria.html">Galleria</a>
                 <a href="#contatti">Contatti</a>
                 <a href="https://archivio.alteaillotto.com" target="_blank" rel="noopener noreferrer">Archivio</a>
             </nav>
@@ -547,13 +154,13 @@
                 </div>
                 <div class="vino-card fade-in">
                     <div class="vino-img">
-                        <img src="altearosa.webp" alt="Papilio">
+                        <img src="altearosa.webp" alt="Altea Rosa">
                     </div>
                     <div class="vino-body">
                         <h3>Altea Rosa</h3>
                         <div class="vino-denom">Sibiola IGT</div>
                         <p>Carignano vinificato in bianco. Colore rosa intenso, sapore fruttato.</p>
-                        <a href="#scheda" class="btn btn-outline" data-wine="papilio">Vedi Scheda</a>
+                        <a href="#scheda" class="btn btn-outline" data-wine="rosa">Vedi Scheda</a>
                     </div>
                 </div>
                 <div class="vino-card fade-in">
@@ -774,7 +381,7 @@
                             <tr><td>Lieviti</td><td>Naturali (fermentazione spontanea)</td></tr>
                             <tr><td>Affinamento</td><td>In piccola vasca d'acciaio</td></tr>
                             <tr><td>Imbottigliamento</td><td>Aprile 2017</td></tr>
-                            <tr><td>Gradi alcolici</td><td>Vino da meditazione</td></tr>
+                            <tr><td>Gradi alcolici</td><td>15% vol</td></tr>
                         </table>
                     </div>
                 </div>
@@ -798,6 +405,7 @@
                             <tr><td>Macerazione</td><td>Una settimana sulle bucce</td></tr>
                             <tr><td>Affinamento</td><td>Un anno in botte</td></tr>
                             <tr><td>Imbottigliamento</td><td>Settembre 2022</td></tr>
+                            <tr><td>Gradi alcolici</td><td>16,5% vol</td></tr>
                         </table>
                     </div>
                 </div>
@@ -850,13 +458,13 @@
             <p class="section-sub">Foto che parlano di noi.</p>
             <div class="gallery-grid">
                 <div class="gal-item fade-in">
-                    <img src="ritratti/Altea_Illotto.JPG" alt="A M">
+                    <img src="serdiana/PXL_20261018_094953773~3.webp" alt="chiesa">
+                </div>
+                <div class="gal-item fade-in">
+                    <img src="ritratti/Altea_Illotto.webp" alt="A M">
                 </div>
                 <div class="gal-item fade-in">
                     <img src="bottiglie/PXL_20260612_055840651.webp" alt="bottiglie">
-                </div>
-                <div class="gal-item fade-in">
-                    <img src="serdiana/PXL_20260910_170753970.NIGHT~2.webp" alt="chiesa">
                 </div>
 
             </div>
@@ -900,16 +508,16 @@
                         </a>
                     </div>
                 </div>
-                <form class="cont-form" action="https://api.web3forms.com/submit" method="POST">
+                <form class="cont-form ajax-form" action="https://api.web3forms.com/submit" method="POST">
                     <input type="hidden" name="access_key" value="610230e9-10f2-4b8e-a87d-b962b5b2f0e5">
                     <input type="hidden" name="subject" value="Nuovo messaggio dal sito Altea Illotto">
-                    <input type="hidden" name="redirect" value="https://tueisis.github.io/alteaillotto/#contatti">
                     <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
                     <input type="text" name="nome" placeholder="Nome e Cognome" required>
                     <input type="email" name="email" placeholder="Email" required>
                     <input type="text" name="oggetto" placeholder="Oggetto">
                     <textarea name="messaggio" placeholder="Scrivici il tuo messaggio..." required></textarea>
                     <button type="submit" class="btn">Invia Messaggio</button>
+                    <div class="form-result" id="result"></div>
                 </form>
             </div>
             <div class="map-wrap">
@@ -930,6 +538,7 @@
                     <h4>Link</h4>
                     <p><a href="dove.html">Dove trovarci</a></p>
                     <p><a href="visitateci.html">Visite</a></p>
+                    <p><a href="eventi.html">Eventi</a></p>
                     <p><a href="galleria.html">Galleria</a></p>
                 </div>
                 <div>
@@ -950,210 +559,6 @@
         </div>
     </footer>
 
-    <script>
-        // Hamburger menu
-        const hamburger = document.getElementById('hamburger');
-        const nav = document.getElementById('nav');
-        hamburger.addEventListener('click', () => {
-            hamburger.classList.toggle('active');
-            nav.classList.toggle('open');
-        });
-        document.querySelectorAll('nav a').forEach(a => {
-            a.addEventListener('click', () => {
-                hamburger.classList.remove('active');
-                nav.classList.remove('open');
-            });
-        });
-
-        // Header scroll effect
-        const header = document.getElementById('header');
-        window.addEventListener('scroll', () => {
-            header.classList.toggle('scrolled', window.scrollY > 50);
-        });
-
-        // Fade-in on scroll
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('show');
-                }
-            });
-        }, { threshold: 0.15 });
-
-        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-
-        // Tabs schede tecniche
-        const tabs = document.querySelectorAll('.scheda-tab');
-        const panels = document.querySelectorAll('.scheda-panel');
-        tabs.forEach(tab => {
-            tab.addEventListener('click', () => {
-                tabs.forEach(t => t.classList.remove('active'));
-                panels.forEach(p => p.classList.remove('active'));
-                tab.classList.add('active');
-                document.getElementById('panel-' + tab.dataset.target).classList.add('active');
-            });
-        });
-
-        // Click "Vedi Scheda" from vini grid → switch tab
-        document.querySelectorAll('[data-wine]').forEach(btn => {
-            btn.addEventListener('click', e => {
-                e.preventDefault();
-                const target = btn.dataset.wine;
-                const tab = document.querySelector(`.scheda-tab[data-target="${target}"]`);
-                if (tab) {
-                    tabs.forEach(t => t.classList.remove('active'));
-                    panels.forEach(p => p.classList.remove('active'));
-                    tab.classList.add('active');
-                    document.getElementById('panel-' + target).classList.add('active');
-                    document.getElementById('scheda').scrollIntoView({ behavior: 'smooth' });
-                }
-            });
-        });
-
-        // Form submission con JavaScript (fetch API) per Web3Forms
-        const form = document.querySelector('.cont-form');
-        if (form) {
-            const result = document.createElement('div');
-            result.className = 'form-result';
-            result.style.marginTop = '15px';
-            result.style.textAlign = 'center';
-            result.style.fontWeight = '500';
-            form.appendChild(result);
-
-            form.addEventListener('submit', function(e) {
-                e.preventDefault();
-                
-                const submitBtn = form.querySelector('button[type="submit"]');
-                const originalBtnText = submitBtn ? submitBtn.innerText : '';
-                if (submitBtn) {
-                    submitBtn.disabled = true;
-                    submitBtn.innerText = 'Invio in corso...';
-                }
-
-                result.style.display = 'block';
-                result.style.color = '#666';
-                result.innerText = 'Invio del messaggio in corso...';
-
-                const nomeVal = form.querySelector('[name="nome"]')?.value || '';
-                const emailVal = form.querySelector('[name="email"]')?.value || '';
-                const oggettoVal = form.querySelector('[name="oggetto"]')?.value || '';
-                const messaggioVal = form.querySelector('[name="messaggio"]')?.value || '';
-
-                const payload = {
-                    access_key: '610230e9-10f2-4b8e-a87d-b962b5b2f0e5',
-                    subject: 'Nuovo messaggio dal sito Altea Illotto' + (oggettoVal ? ' - ' + oggettoVal : ''),
-                    from_name: nomeVal,
-                    replyto: emailVal,
-                    'Nome e Cognome': nomeVal,
-                    'Email': emailVal,
-                    'Oggetto': oggettoVal || 'Nessun oggetto',
-                    'Messaggio': messaggioVal
-                };
-
-                fetch('https://api.web3forms.com/submit', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json'
-                    },
-                    body: JSON.stringify(payload)
-                })
-                .then(async (response) => {
-                    const resData = await response.json();
-                    if (response.status === 200 && resData.success) {
-                        result.style.color = '#2e7d32';
-                        result.innerText = 'Grazie! Il tuo messaggio è stato inviato con successo.';
-                        form.reset();
-                    } else {
-                        result.style.color = '#c62828';
-                        result.innerText = resData.message || 'Si è verificato un errore durante l\'invio. Riprova più tardi.';
-                    }
-                })
-                .catch(error => {
-                    console.error('Errore invio form:', error);
-                    result.style.color = '#c62828';
-                    result.innerText = 'Si è verificato un errore di connessione. Riprova più tardi.';
-                })
-                .finally(() => {
-                    if (submitBtn) {
-                        submitBtn.disabled = false;
-                        submitBtn.innerText = originalBtnText;
-                    }
-                });
-            });
-        }
-        // Carica automaticamente TUTTE le foto presenti nella cartella slides/
-        async function caricaSlideAutomaticamente() {
-            const heroBg = document.querySelector('.hero-bg');
-            if (!heroBg) return;
-
-            let immagini = [];
-
-            // 1. Tenta il recupero dinamico dei file tramite API GitHub del repository
-            try {
-                const res = await fetch('https://api.github.com/repos/tueisis/alteaillotto/contents/slides');
-                if (res.ok) {
-                    const files = await res.json();
-                    immagini = files
-                        .filter(f => f.name && f.name.match(/\.(jpe?g|png|webp|gif)$/i))
-                        .map(f => 'slides/' + f.name);
-                }
-            } catch (e) {
-                console.warn('Recupero dinamico immagini da API non disponibile:', e);
-            }
-
-            // 2. Fallback sul file locale slides/slides.json
-            if (immagini.length === 0) {
-                try {
-                    const res = await fetch('slides/slides.json');
-                    if (res.ok) {
-                        const lista = await res.json();
-                        immagini = lista.map(nome => 'slides/' + nome);
-                    }
-                } catch (e) {
-                    console.warn('Fallback slides.json non disponibile:', e);
-                }
-            }
-
-            // 3. Se sono state trovate immagini, costruisci dinamicamente gli elementi nello slider
-            if (immagini.length > 0) {
-                heroBg.innerHTML = '';
-                immagini.forEach((src, idx) => {
-                    const img = document.createElement('img');
-                    img.className = 'hero-slide' + (idx === 0 ? ' active' : '');
-                    img.src = src;
-                    img.alt = 'Altea Illotto';
-                    heroBg.appendChild(img);
-                });
-            }
-
-            // 4. Avvia lo rotazione dello slideshow
-            const heroSlides = heroBg.querySelectorAll('.hero-slide');
-            if (heroSlides.length > 1) {
-                let slideIndex = 0;
-                setInterval(() => {
-                    heroSlides[slideIndex].classList.remove('active');
-                    slideIndex = (slideIndex + 1) % heroSlides.length;
-                    heroSlides[slideIndex].classList.add('active');
-                }, 7000);
-            }
-        }
-        caricaSlideAutomaticamente();
-    </script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const header = document.getElementById('header');
-            const hero = document.getElementById('hero');
-
-            window.addEventListener('scroll', () => {
-                const heroHeight = hero.offsetHeight;
-                if (window.scrollY > heroHeight) {
-                    header.classList.add('scrolled');
-                } else {
-                    header.classList.remove('scrolled');
-                }
-            });
-        });
-    </script>
+    <script src="js/main.js"></script>
 </body>
 </html>
